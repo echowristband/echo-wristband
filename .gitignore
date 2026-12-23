@@ -1,0 +1,29 @@
+# 音频素材（原始与处理后的录音不进仓库）
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+data/raw/
+data/processed/
+data/background/
+data/test/
+
+# 密钥与本地配置
+.env
+*.key
+secrets/
+token*
+credentials*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统与日志
+*.log
+.DS_Store
+Thumbs.db
