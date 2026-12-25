@@ -33,7 +33,8 @@ sudo apt install -y usbutils alsa-utils python3-pip libusb-1.0-0
 ## 3. 插上 XVF3800 后记录
 
 ```bash
-lsusb -nn | tee logs/lsusb.txt
+lsusb | tee logs/lsusb.txt
+lsusb -d 2886:001a | tee -a logs/lsusb.txt   # 预计看到 XVF3800；以实际 VID:PID 为准
 arecord -l | tee logs/arecord_list.txt
 arecord -L | tee -a logs/arecord_list.txt
 ```
