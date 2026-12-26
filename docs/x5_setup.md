@@ -41,6 +41,9 @@ arecord -L | tee -a logs/arecord_list.txt
 
 - 预计看到 `2886:001A`，但**不要把它当成唯一通过条件**：固件或工作模式变化时，设备 ID、卡号、接口名可能不同。
 - 真正要记录：USB VID:PID、ALSA 声卡名称、采样率、通道数、固件版本 / 档位、X5 上的 USB 端口、插拔时的内核日志（`dmesg | tail -30`）。
+- **固件/通道**：XVF3800 不同固件可能是 16 kHz 6 通道或 48 kHz 2 通道（以实物和官方文档为准）；到货先用 `arecord -l` 确认，6 通道要用 `amixer` 打开采集通道。
+- **DoA 读取**：官方 host_control 预编译工具多面向 x86_64；X5 是 aarch64，优先准备 python_control（pyusb）方案，并**先在电脑上**验证能读到 `AEC_AZIMUTH_VALUES`、标定角度约定；X5 上再配 udev 规则（idVendor 2886）。
+- 姿态预实验可以先用电脑接 XVF3800 读 DoA，不必等 X5；X5 到货后再复测。
 
 ## 4. 先测音频，再测 DoA，最后并行
 
