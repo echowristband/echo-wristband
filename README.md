@@ -71,6 +71,7 @@ echo-wristband/
 │   ├── data.md                # 录音规范、manifest 字段、训练/测试划分
 │   ├── model.md               # CED 模型、标签映射、阈值与延迟测量
 │   ├── test_report_v8.md      # 验收表格与测试记录
+│   ├── ced_pilot_results.md   # CED-Mini 9 条 pilot 试跑记录（PC，非 X5 计时）
 │   ├── demo_script.md         # 现场演示流程与备用方案
 │   ├── ai_dev_log.md          # AI native 开发记录
 │   ├── submission_checklist.md# 官方五项必交对照表
@@ -131,7 +132,7 @@ echo-wristband/
 | 2026-12 | 立项 v1–v8 迭代 | 方案初稿、逐轮挑错 | 核对官方模型 / 接口文档后修订 | 暂无（未上板） |
 | 2026-12-22 | 仓库与文档 | 生成 README 骨架、建库与推送步骤 | 对照官方提交指南调整章节；按浏览器翻译后的中文界面改写操作指引 | GitHub 公开页显示 README（提交 486c92c） |
 | 2026-12-23 | 声音素材整理 | 检测音频参数、批量改名、生成 manifest | 人工手机录 9 条，核对命名与分类 | 9 条 MP3 可正常读取（320 kbps / 48 kHz / 立体声） |
-| 2026-12-26 | 全项目评审与口径定稿 | 千问 / ChatGPT 评审：指出口径空缺、统计边界与测试风险；owner 确认三项口径 | 定稿正前/正后输出、未知三类、±20° 死区；同步 README / model / data / test_report；补采购与供电注意事项 | 暂无（未上板）；待跑 CED-Mini 后补真实标签/分数/耗时 |
+| 2026-12-26 | 全项目评审与口径定稿 | 千问 / ChatGPT 评审：指出口径空缺、统计边界与测试风险；owner 确认三项口径；豆包跑 CED-Mini pilot | 定稿正前/正后输出、未知三类、±20° 死区；同步 README / model / data / test_report；补采购与供电注意事项；记录 CED 9 条 pilot 结果 | PC 跑通 CED-Mini INT8 9 条（严格 top1 2/9，单条 4.8–19.5 ms，非 X5）；X5 未上板 |
 
 ## 11. 致谢与参考
 

@@ -36,6 +36,13 @@
 - 必须用**实时流**测试；单独拿已录好的 MP3 跑分类不能证明端到端延迟。
 - 影响因素：音频片段长度、程序缓冲方式、模型推理耗时。实测结果记入 `docs/test_report_v8.md`。
 
+## CED-Mini pilot 试跑（2026-12-26，PC 端零样本摸底）
+
+- 在 Windows PC 上用 sherpa-onnx 2.0.4 跑 CED-Mini INT8，输入现有 9 条 pilot 录音（敲门 5、门铃 3、闹钟 1），整段 16 kHz 单声道推理。
+- 当前严格映射（仅 top1 ∈ {Doorbell, Knock, Alarm clock}）top1 命中 **2/9**：门铃 1/3、敲门 1/5、闹钟 0/1；单条推理耗时 **4.8–19.5 ms（PC，非 X5）**。
+- 值得注意：`门铃_安静_02` top1 是 `Ding-dong`（0.227），top2 才是 `Doorbell`（0.189）；`闹钟_安静_01` top1 是 `Ringtone`（0.809）；敲门多条被判成 `Mechanisms`/`Tick-tock`/`Speech`。`Ding-dong`、`Ringtone` 是否并入映射要等验证集决定，先别改规则。
+- 完整表格、top5 与 0.5–3 s 窗口粗测见 [ced_pilot_results.md](ced_pilot_results.md)；这是 pilot 摸底，不是正式验收，也不能当 X5 计时。
+
 ## 实测记录（待填）
 
 | 日期 | 模型 | 片段长度 | 平均端到端延迟 | 27/30 达标？ | 备注 |
