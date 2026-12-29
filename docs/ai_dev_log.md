@@ -15,6 +15,7 @@
 | 2026-12-26 | CED-Mini pilot 试跑 | 豆包用 sherpa-onnx 2.0.4 + CED-Mini INT8 在 PC 跑 9 条 pilot；另做 0.5/1/1.5/2/3 s 能量窗粗测 | 记录 top1 / top5 / 分数 / 耗时；标出 `Ding-dong`、`Ringtone` 候选与敲门弱项，不急着改映射 | PC 整段单条推理 4.8–19.5 ms；严格 top1 映射 2/9（门铃 1/3、敲门 1/5、闹钟 0/1）；详见 docs/ced_pilot_results.md（非 X5 计时） |
 | 2026-12-26 | GPT 三审与 P1 红色风险处置 | GPT 评审：P1 标红、提前启动自训；人工复听 9 条 pilot；比较候选映射；实时改环形缓冲 2 s/250 ms；DOA_VALUE 与 AEC_AZIMUTH_VALUES 双读 + VAD；姿态筛选每格 ≥5 次并加干扰条件 | 采纳：P1 标红、候选映射 A/B/C、自训最小路线、2 s 环形缓冲状态机、软件保护带 20–30°、未知第三类备选改狗叫/吹风机/抽油烟机（不用手机铃声）、姿态筛选与正式验收分开；同步 docs | PC pilot 数据见 ced_pilot_results.md（无阈值/无背景/非实时/非 X5）；待补干净开发集与 XVF3800 姿态实验 |
 | 2026-12-26 | 未知第三类现场确认 | owner 确认电水壶烧开无哨音 | 未知三类正式定为：微波炉"叮"、洗衣机结束提示音、狗叫；同步 model / data / test_report | 暂无（待录 10 条狗叫样本） |
+| 2026-12-29 | 系统架构麦克风变更 | 按 owner 要求把系统架构麦克风从胸夹 XVF3800 改为左右肩双麦 + USB 双声道采集卡（GCC-PHAT 时差测向）；同步 README / hardware / model / test_report / data / x5_setup / demo_script / submission_checklist / p3 / src / requirements | owner 确认全仓库同步、采用左右肩双麦 + 双声道采集卡方案；v8 验收口径不变 | 暂无（硬件未买），待肩部双麦到货做第 3 周预实验 |
 
 ## 后续记录模板（每次照填）
 
